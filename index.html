@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoodeez - Custom Hoodies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans text-yellow-900 bg-gradient-to-b from-yellow-50 to-white">
+
+  <!-- Navbar -->
+  <nav class="bg-gradient-to-r from-black to-yellow-900 text-white p-4 flex justify-between items-center shadow-md">
+    <h1 class="text-2xl font-bold">Hoodeez</h1>
+    <div class="space-x-4">
+      <a href="#" class="hover:text-yellow-400">Home</a>
+      <a href="#store" class="hover:text-yellow-400">Store</a>
+      <a href="#about" class="hover:text-yellow-400">About</a>
+      <a href="#contact" class="hover:text-yellow-400">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="text-center py-20 bg-gradient-to-b from-yellow-100 to-white">
+    <h2 class="text-5xl font-bold mb-4 text-yellow-900">Custom Hoodies at Unbeatable Prices</h2>
+    <p class="text-xl text-yellow-800 mb-6">Starting from just $30</p>
+    <a href="#store" class="bg-black text-white px-6 py-3 rounded-lg text-lg hover:bg-yellow-700 transition">Shop Now</a>
+  </section>
+
+  <!-- Store -->
+  <section id="store" class="p-6 space-y-6 bg-gradient-to-b from-white to-yellow-50">
+    <h1 class="text-4xl font-bold text-center text-yellow-900">Shop Our Hoodies</h1>
+
+    <!-- Filters -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+      <input
+        type="text"
+        placeholder="Search hoodies..."
+        id="searchInput"
+        class="border border-yellow-300 rounded p-2 w-full md:w-1/2"
+      />
+
+      <div class="flex items-center gap-2 w-full md:w-1/2">
+        <label for="priceRange" class="text-sm text-yellow-900">Max Price: $<span id="priceValue">60</span></label>
+        <input
+          type="range"
+          id="priceRange"
+          min="30"
+          max="60"
+          step="1"
+          value="60"
+          class="w-full"
+        />
+      </div>
+    </div>
+
+    <!-- Hoodie Cards -->
+    <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="bg-yellow-50 p-10 text-center">
+    <h2 class="text-3xl font-bold mb-4 text-yellow-900">About Hoodeez</h2>
+    <p class="text-lg max-w-2xl mx-auto text-yellow-800">
+      Hoodeez is all about comfort, style, and affordability. We create customizable hoodies
+      that fit your vibe without breaking the bank. Whether you want minimal or wild, we’ve got you covered.
+    </p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="p-10 text-center bg-gradient-to-t from-white to-yellow-50">
+    <h2 class="text-3xl font-bold mb-4 text-yellow-900">Contact Us</h2>
+    <p class="text-lg mb-4 text-yellow-800">Have questions or custom requests? We’d love to hear from you.</p>
+    <input type="email" placeholder="Your email" class="border border-yellow-300 p-2 rounded w-full max-w-md mx-auto mb-2 block" />
+    <textarea placeholder="Your message" class="border border-yellow-300 p-2 rounded w-full max-w-md mx-auto mb-4 block"></textarea>
+    <button class="bg-black text-white px-6 py-2 rounded hover:bg-yellow-700 transition">Send</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-black to-yellow-900 text-white p-6 text-center">
+    <p>&copy; <span id="year"></span> Hoodeez. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const hoodies = [
+      { name: "Classic Black Hoodie", price: 30, image: "https://via.placeholder.com/300x400?text=Black" },
+      { name: "Ocean Blue Hoodie", price: 40, image: "https://via.placeholder.com/300x400?text=Blue" },
+      { name: "Sunset Orange Hoodie", price: 50, image: "https://via.placeholder.com/300x400?text=Orange" },
+      { name: "Forest Green Hoodie", price: 60, image: "https://via.placeholder.com/300x400?text=Green" },
+    ];
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.getElementById("priceValue");
+
+    function renderProducts() {
+      const query = searchInput.value.toLowerCase();
+      const max = parseInt(priceRange.value);
+      priceValue.textContent = max;
+
+      grid.innerHTML = "";
+      hoodies
+        .filter(h => h.name.toLowerCase().includes(query) && h.price <= max)
+        .forEach(h => {
+          grid.innerHTML += `
+            <div class="border border-yellow-300 rounded-2xl shadow-lg p-4 flex flex-col items-center bg-white">
+              <img src="${h.image}" alt="${h.name}" class="w-full h-64 object-cover rounded-xl mb-4" />
+              <h3 class="text-xl font-semibold mb-2 text-yellow-900">${h.name}</h3>
+              <p class="text-lg text-yellow-600 font-bold mb-4">$${h.price}</p>
+              <button class="bg-black text-white px-4 py-2 rounded hover:bg-yellow-700 transition">Customize</button>
+            </div>`;
+        });
+    }
+
+    searchInput.addEventListener("input", renderProducts);
+    priceRange.addEventListener("input", renderProducts);
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts(); // Initial render
+  </script>
+
+</body>
+</html>
